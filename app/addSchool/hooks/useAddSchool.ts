@@ -2,7 +2,6 @@ import { useState } from "react";
 import axiosClient from "@/lib/axiosClient";
 import { supabase } from "@/services/supabase";
 import { getCityFromCommonPatterns } from "../../../utils/ExtraxtCity";
-import toast from "react-hot-toast";
 
 //Types
 
@@ -42,8 +41,6 @@ export default function useAddSchool(): UseAddSchoolReturn {
         const imageFile = data.image[0];
         const fileName = Date.now() + "_" + imageFile.name;
 
-        console.log("Uploading image:", fileName);
-
         // Upload image using Supabase client (this handles authentication properly)
         const { data: uploadData, error: uploadError } = await supabase.storage
           .from("schoolImages")
@@ -53,18 +50,14 @@ export default function useAddSchool(): UseAddSchoolReturn {
           });
 
         if (uploadError) {
-          console.error("Upload error:", uploadError);
           throw new Error(`Image upload failed: ${uploadError.message}`);
         }
-
-        console.log("Upload successful:", uploadData);
 
         const { data: urlData } = supabase.storage
           .from("schoolImages")
           .getPublicUrl(fileName);
 
         imageUrl = urlData.publicUrl;
-        console.log("Public URL:", imageUrl);
       }
 
       // Extract city from address
@@ -85,14 +78,12 @@ export default function useAddSchool(): UseAddSchoolReturn {
       // Insert school data into database
       const response = await axiosClient.post("/schools", schoolData);
 
-      toast.success("School added successfully:", { position: "top-right" });
       setSuccess(true);
     } catch (err: any) {
       console.error("Error adding school:", err);
       setError(
         err.response?.data?.message || err.message || "Failed to add school"
       );
-      toast.error("Failed to add shchool :", { position: "top-right" });
     } finally {
       setLoading(false);
     }

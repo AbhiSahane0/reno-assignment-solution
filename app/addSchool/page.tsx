@@ -350,7 +350,7 @@ export default function AddSchoolPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600 text-white py-3 rounded-lg font-semibold shadow-md hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600 text-white py-3 rounded-lg font-semibold shadow-md hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             {loading ? <LoadingSpinner /> : "Add School"}
           </button>

@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import "../styles/globals.css";
 
 import Navbar from "@/components/Navbar";
+import { Toaster } from "react-hot-toast";
 
 export const metadata: Metadata = {
   title: "School App",
@@ -27,6 +28,9 @@ export default function RootLayout({
       <body className={`${poppins.variable} font-sans bg-white text-black`}>
         <Navbar />
         <main>{children}</main>
+
+        {/* ✅ Toast container */}
+        <Toaster position="top-right" reverseOrder={false} />
       </body>
     </html>
   );
