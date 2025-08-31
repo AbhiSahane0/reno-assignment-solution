@@ -1,11 +1,20 @@
-// app/layout.tsx
 import type { Metadata } from "next";
-import "./globals.css";
+import { Poppins } from "next/font/google";
+import "../styles/globals.css";
+
+import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
   title: "School App",
   description: "Mini project with Next.js and Supabase",
 };
+
+// Load Poppins via next/font
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700"],
+  variable: "--font-poppins", // custom CSS variable
+});
 
 export default function RootLayout({
   children,
@@ -14,7 +23,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-white text-black">{children}</body>
+      {/* inject the CSS variable into <body> */}
+      <body className={`${poppins.variable} font-sans bg-white text-black`}>
+        <Navbar />
+        <main>{children}</main>
+      </body>
     </html>
   );
 }
