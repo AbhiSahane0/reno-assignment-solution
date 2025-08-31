@@ -4,6 +4,8 @@ import { supabase } from "@/services/supabase";
 import { getCityFromCommonPatterns } from "../../../utils/ExtraxtCity";
 import toast from "react-hot-toast";
 
+//Types
+
 type AddSchoolData = {
   schoolName: string;
   email: string;
@@ -21,10 +23,12 @@ type UseAddSchoolReturn = {
 };
 
 export default function useAddSchool(): UseAddSchoolReturn {
+  //States
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
+  // function to add school
   const addSchool = async (data: AddSchoolData) => {
     setLoading(true);
     setError(null);
@@ -55,7 +59,6 @@ export default function useAddSchool(): UseAddSchoolReturn {
 
         console.log("Upload successful:", uploadData);
 
-        // Get the public URL
         const { data: urlData } = supabase.storage
           .from("schoolImages")
           .getPublicUrl(fileName);

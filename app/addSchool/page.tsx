@@ -29,6 +29,7 @@ const CustomStateDropdown = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
+  // States array for dropdown
   const states = [
     "Andhra Pradesh",
     "Arunachal Pradesh",
@@ -140,6 +141,7 @@ function LoadingSpinner() {
   );
 }
 
+// Add school function
 export default function AddSchoolPage() {
   const {
     register,

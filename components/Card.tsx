@@ -10,7 +10,6 @@ type School = {
 };
 
 export default function SchoolInfoCard({ school }: { school: School }) {
-  console.log(school);
   return (
     <div className="relative rounded-2xl overflow-hidden bg-white/20 backdrop-blur-lg shadow-xl transition transform hover:-translate-y-2 hover:shadow-2xl">
       {/* Background Image */}
@@ -30,7 +29,7 @@ export default function SchoolInfoCard({ school }: { school: School }) {
           {school.name}
         </h2>
         <p className="text-gray-200 text-sm flex items-center gap-1">
-          📍 {school.address}
+          🛑 {school.address}
         </p>
         <p className="mt-2 text-yellow-300 font-medium">{school.city}</p>
       </div>
